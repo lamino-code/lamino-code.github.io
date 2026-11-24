@@ -22,19 +22,20 @@
                 <div style="width:5px;border-radius:3px;height:50px;background:rgb(109, 109, 109)"></div>
                 <input type="search" id="search" style="border:2px solid gray;padding-left:10px;height:50px;font-size:25px;border-radius:10px;font-family:'Pusab';width:270px;" placeholder="Search" oninput='display();updateColours()'>
             </div>
-            <select class="btn navbtn" id="sort" style="width:200px;height:70px;" onchange="settings.sort=this.value;display();updateColours()">
+            <select class="btn navbtn" id="sort" style="width:200px;" onchange="settings.sort=this.value;display();updateColours()">
                 <option value="h">Hardest</option>
                 <option value="e">Easiest</option>
                 <option value="a">A-Z</option>
                 <option value="z">Z-A</option>
             </select>
-            <button class="btn navbtn" style="height:70px;" onclick="document.querySelector('.center').style.display='block'">
-                <img src="./cog.png" style="height:50px;width:50px;filter:drop-shadow(1px 1px 2px black)">
+            <button class="btn navbtn" style="align-content:center;" onclick="document.querySelector('.center').style.display='block'">
+                <img src="./cog.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </button>
             <button class="btn navbtn" style="width:70px;font-family:'Nunito';" onclick="window.open('./info','_blank')">i</button>
-            <a id="downloader" download="AllRatedLevels.txt" style='text-decoration:none;' class="btn navbtn">
-                <img src="./download.png" style="height:50px;width:50px;filter:drop-shadow(1px 1px 2px black)">
+            <a id="downloader" download="AllRatedLevels.txt" style='text-decoration:none;align-content:center;' class="btn navbtn">
+                <img src="./download.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </a>
+            <p id="scoreTotal" style="font-size:70px;text-align:center;background:none;height:fit-content;padding:15px;"><span id="score">0</span> points</p>
         </div>
         <div class="horizontal" style="justify-content:center;gap:100px;margin:0px auto;">
             <div>
@@ -42,7 +43,6 @@
                     <input style="cursor:pointer;height:60px;border-radius:10px;font-size:30px;font-family:'Pusab';width:70px;text-align:center" id='pageNo' type="number" value="1" maxlength="2" onchange="settings.page=this.value;display();updateColours();">
                      of <span id="pageTotal">1</span></p>
             </div>
-            <p id="scoreTotal"><span id="score">0</span> points</p>
         </div>
         <br>
         <div id="pages" class="horizontal" style="justify-content:center;width:100%;">
@@ -140,6 +140,7 @@
                 }
                 for(let i of document.querySelector("#nav").children){
                     i.style.background=settings.theme[2]
+                    document.getElementById('scoreTotal').style.background="none"
                 }
                 localStorage.setItem('theme',JSON.stringify(settings.theme))
             }
