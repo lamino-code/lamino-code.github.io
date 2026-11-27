@@ -13,7 +13,7 @@
     </head>
     <body>
         <h1 id="levelTotalFull">
-            <p style='font-size:0.8em'>All Rated Levels List (started october 16th)</p>
+            <p style='font-size:0.8em'>All Rated Levels List (Since October 16th)</p>
             <span id="levelTotal2">0</span>/<span id='levelTotal'>0</span> completed
         </h1>
         <div id="nav">
@@ -35,35 +35,32 @@
             <a id="downloader" download="AllRatedLevels.txt" style='text-decoration:none;align-content:center;' class="btn navbtn">
                 <img src="./download.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </a>
-            <p id="scoreTotal" style="font-size:70px;text-align:center;background:none;height:fit-content;padding:15px;"><span id="score">0</span> points</p>
+            <p id="scoreTotal" style="font-size:50px;text-align:center;background:none;height:fit-content;padding:15px;"><span id="score">0</span> points</p>
+            <a href='./info.html#this' style="text-decoration: none;"><p class="btn" style="padding:15px">This page will refresh in <span id='timeRefresh' style="background-color:black;border-radius: 10px;padding:10px;">template- 2 minutes, 40 seconds.</span></p></a>
         </div>
-        <div class="horizontal" style="justify-content:center;gap:100px;margin:0px auto;">
+        <div class="horizontal" style="justify-content:center;gap:30px;margin:0px auto;">
+            <button id="left" onclick="if(changePage('left',!0))audio();" class='arrow'>
+                    <img src="./doubletriangle.png" style="width:50px;height:50px;transform:scaleX(-1)">
+            </button>
+            <button id="left" onclick="if(changePage('left'))audio();" class='arrow'>
+                    <img src="./triangle.png" style="width:50px;height:50px;transform:scaleX(-1)">
+            </button>
             <div>
                 <p style="font-size:30px;margin:0;">Page 
                     <input style="cursor:pointer;height:60px;border-radius:10px;font-size:30px;font-family:'Pusab';width:70px;text-align:center" id='pageNo' type="number" value="1" maxlength="2" onchange="settings.page=this.value;display();updateColours();">
                      of <span id="pageTotal">1</span></p>
             </div>
+            <button id="right" onclick="if(changePage('right'))audio();" class='arrow'>
+                    <img src="./triangle.png" style="width:50px;height:50px;">
+            </button>
+            <button id="right" onclick="if(changePage('right',!0))audio();" class='arrow'>
+                    <img src="./doubletriangle.png" style="width:50px;height:50px;">
+            </button>
         </div>
         <br>
         <div id="pages" class="horizontal" style="justify-content:center;width:100%;">
-            <div class="vertical">
-                <button id="left" onclick="if(changePage('left'))audio();" class='arrow'>
-                    <img src="./triangle.png" style="transform:scaleX(-0.8) scaleY(0.8)">
-                </button>
-                <button id="left" onclick="if(changePage('left',!0))audio();" class='arrow'>
-                    <img src="./doubletriangle.png" style="transform:scaleX(-0.8) scaleY(0.8)">
-                </button>
-            </div>
-            <div id="levels" style="height:fit-content;max-height:600px;overflow-y:auto;width:max-content;"></div>
-            <div class="vertical">
-                <button id="right" onclick="if(changePage('right'))audio();" class='arrow' style="transform:scale(0.8)">
-                    <img src="./triangle.png">
-                </button>
-                <button id="right" onclick="if(changePage('right',!0))audio();" class='arrow' style="transform:scale(0.8)">
-                    <img src="./doubletriangle.png">
-                </button>
-            </div>
-    </div>
+            <div id="levels" style="height:fit-content;max-height:600px;overflow-y:auto;"></div>
+        </div>
         <h1 style="text-align:center;width:100%;">Submissions</h1>
         <div id="queue" style="height:600px;overflow-y:auto;"></div>
         <div class="center navbtn">
@@ -86,23 +83,32 @@
         <script>
             document.querySelector('.center').style.display='none';
             document.body.style.backgroundImage = 'url(./bg.jpg)'
-            sela=new Audio('./button.mp3')
+            let sela=new Audio('./button.mp3')
+            let timeLoaded = Date.now()
             let colors = document.getElementById('colors')
             let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de']}
             let filter=[]
             let fullFilter=[]
             let maxPage=0
             let minPage=0
-            let downloader=document.getElementById('downloader')
-            let score=document.getElementById('score')
-            let div=document.getElementById('levels')
-            let nav=document.getElementById('nav') 
-            let levelTotal=document.getElementById('levelTotal')
-            let levelTotal2=document.getElementById('levelTotal2')
-            let queue = document.getElementById('queue')
+            let div=document.getElementById('levels');
+            (['queue','levelTotal2','timeRefresh','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
             Array.from(colors.children).forEach((v,i)=>v.value=settings.theme[i])
+            updateTimer=(time)=>{
+                let refreshTimer = `${String(Math.floor(time/60)).padStart(2,'0')}m ${String(time%60).padStart(2,'0')}s`
+                if(time){
+                    timeRefresh.innerText = refreshTimer
+                }else{
+                    location.reload()
+                }
+            }
+            updateTimer(299)
+            setInterval(()=>{
+                let untilRefresh = Math.floor(300-(Date.now()-timeLoaded)/1000);
+                updateTimer(untilRefresh)
+            },1000)
             const submissions=[
-    "STEEP","STALEMATE","8o","Windy Landscape","Duelo Maestro","Acropolis","MikuMikuMikuMiku","hi","Poltergeist","Supersonic","Future Funk II","Ultimate Demon Mix","UltraSonic",
+    "STEEP","STALEMATE","8o","Windy Landscape","Duelo Maestro","Acropolis","MikuMikuMikuMiku","hi","Poltergeist","Future Funk II","Ultimate Demon Mix","UltraSonic",
     "Dark Travel","BuTiTi II","How to platformer","Invisible Deadlocked","Deadlocked v3","ICE Carbon Diablo X","SlaughterHouse","Dream Travel","Trip","Magma Bound","Throat of the World",
     "Necropolis","Denouement","Game Time","love baba","pulsar","LightWave","Nine CircleX","Ultraviolet","I wanna be the guy","Kappa Boss Fight","Pyromaniac","ClubStep Nightmares","Beat Ninja",
     "Leyak"]
@@ -142,6 +148,8 @@
                     i.style.background=settings.theme[2]
                     document.getElementById('scoreTotal').style.background="none"
                 }
+                nav.style.backgroundColor='#'+settings.theme[2].match(/\w\w/g).map(x=>Math.floor(parseInt(x,16)/1.2).toString(16).padStart(2,'0')).join('')
+                timeRefresh.parentNode.parentNode.style.background = `none`
                 localStorage.setItem('theme',JSON.stringify(settings.theme))
             }
             display=()=>{
@@ -223,6 +231,7 @@
             display()
             process()
             updateColours()
+            levelTotal2.innerHTML=`${Object.entries(comp).filter(i=>i[1]).length}`
         </script>
     </body>
 </html>

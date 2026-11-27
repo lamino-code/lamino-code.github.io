@@ -36,6 +36,7 @@
                 <img src="./download.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </a>
             <p id="scoreTotal" style="font-size:50px;text-align:center;background:none;height:fit-content;padding:15px;"><span id="score">0</span> points</p>
+            <a href='./info.html#this' style="text-decoration: none;"><p class="btn" style="padding:15px">This page will refresh in <span id='timeRefresh' style="background-color:black;border-radius: 10px;padding:10px;">template- 2 minutes, 40 seconds.</span></p></a>
         </div>
         <div class="horizontal" style="justify-content:center;gap:30px;margin:0px auto;">
             <button id="left" onclick="if(changePage('left',!0))audio();" class='arrow'>
@@ -82,21 +83,30 @@
         <script>
             document.querySelector('.center').style.display='none';
             document.body.style.backgroundImage = 'url(./bg.jpg)'
-            sela=new Audio('./button.mp3')
+            let sela=new Audio('./button.mp3')
+            let timeLoaded = Date.now()
             let colors = document.getElementById('colors')
             let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de']}
             let filter=[]
             let fullFilter=[]
             let maxPage=0
             let minPage=0
-            let downloader=document.getElementById('downloader')
-            let score=document.getElementById('score')
-            let div=document.getElementById('levels')
-            let nav=document.getElementById('nav') 
-            let levelTotal=document.getElementById('levelTotal')
-            let levelTotal2=document.getElementById('levelTotal2')
-            let queue = document.getElementById('queue')
+            let div=document.getElementById('levels');
+            (['queue','levelTotal2','timeRefresh','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
             Array.from(colors.children).forEach((v,i)=>v.value=settings.theme[i])
+            updateTimer=(time)=>{
+                let refreshTimer = `${String(Math.floor(time/60)).padStart(2,'0')}m ${String(time%60).padStart(2,'0')}s`
+                if(time){
+                    timeRefresh.innerText = refreshTimer
+                }else{
+                    location.reload()
+                }
+            }
+            updateTimer(299)
+            setInterval(()=>{
+                let untilRefresh = Math.floor(300-(Date.now()-timeLoaded)/1000);
+                updateTimer(untilRefresh)
+            },1000)
             const submissions=[
     "STEEP","STALEMATE","8o","Windy Landscape","Duelo Maestro","Acropolis","MikuMikuMikuMiku","hi","Poltergeist","Future Funk II","Ultimate Demon Mix","UltraSonic",
     "Dark Travel","BuTiTi II","How to platformer","Invisible Deadlocked","Deadlocked v3","ICE Carbon Diablo X","SlaughterHouse","Dream Travel","Trip","Magma Bound","Throat of the World",
@@ -139,6 +149,7 @@
                     document.getElementById('scoreTotal').style.background="none"
                 }
                 nav.style.backgroundColor='#'+settings.theme[2].match(/\w\w/g).map(x=>Math.floor(parseInt(x,16)/1.2).toString(16).padStart(2,'0')).join('')
+                timeRefresh.parentNode.parentNode.style.background = `none`
                 localStorage.setItem('theme',JSON.stringify(settings.theme))
             }
             display=()=>{
@@ -220,6 +231,7 @@
             display()
             process()
             updateColours()
+            levelTotal2.innerHTML=`${Object.entries(comp).filter(i=>i[1]).length}`
         </script>
     </body>
 </html>
