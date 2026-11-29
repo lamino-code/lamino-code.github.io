@@ -8,6 +8,7 @@
         <style>
             body{
                 font-size:2em;
+                --padding:var(--padding);
             }
         </style>
     </head>
@@ -16,13 +17,14 @@
             <p style='font-size:0.8em'>All Rated Levels List (Since October 16th)</p>
             <span id="levelTotal2">0</span>/<span id='levelTotal'>0</span> completed
         </h1>
-        <div id="nav">
-            <div class="horizontal btn search" style="border-radius:10px;padding:7px;align-items:center;background:#82c2de">
+        <p>AN ACTUAL WEBSITE MADE WITHOUT AI??? NO WAY!!!!</p>
+        <div id="nav" style="margin-bottom:0px;">
+            <div class="horizontal btn search" style="border-radius:10px;padding:calc(var(--padding)/2);align-items:center;background:#82c2de">
                 <img src="https://www.freeiconspng.com/uploads/search-icon-png-18.png" style="height:55px;width:55px;filter:drop-shadow(1px 1px 2px black);">
                 <div style="width:5px;border-radius:3px;height:50px;background:rgb(109, 109, 109)"></div>
                 <input type="search" id="search" style="border:2px solid gray;padding-left:10px;height:50px;font-size:25px;border-radius:10px;font-family:'Pusab';width:270px;" placeholder="Search" oninput='display();updateColours()'>
             </div>
-            <select class="btn navbtn" id="sort" style="width:200px;" onchange="settings.sort=this.value;display();updateColours()">
+            <select class="btn navbtn" id="sort" style="width:230px;" onchange="settings.sort=this.value;display();updateColours()">
                 <option value="h">Hardest</option>
                 <option value="e">Easiest</option>
                 <option value="a">A-Z</option>
@@ -35,10 +37,16 @@
             <a id="downloader" download="AllRatedLevels.txt" style='text-decoration:none;align-content:center;' class="btn navbtn">
                 <img src="./download.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </a>
-            <p id="scoreTotal" style="font-size:50px;text-align:center;background:none;height:fit-content;padding:15px;"><span id="score">0</span> points</p>
-            <a href='./info.html#this' style="text-decoration: none;"><p class="btn" style="padding:15px">This page will refresh in <span id='timeRefresh' style="background-color:black;border-radius: 10px;padding:10px;">template- 2 minutes, 40 seconds.</span></p></a>
+            <button class='btn' onclick="menuTheme.loop = true;menuTheme.play();console.log(`%chehe`,'color: red;font-size:50px;');console.log(`the music will always loop won't it.`)" id="mtBUTTON">
+                <img src="./music.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
+            </button>
+            <p id="scoreTotal" style="font-size:50px;text-align:center;background:none;height:fit-content;padding:var(--padding);"><span id="score">0</span> points</p>
+            <div class="btn" style="padding:var(--padding);margin:0;align-items:center;">
+                <a href="./info.html#this" style="color:white;">Refreshes in</a>
+                <span id='timeRefresh' style="background-color:black;border-radius:10px;padding:var(--padding);">template- 2 minutes, 40 seconds.</span>
+            </div>
         </div>
-        <div class="horizontal" style="justify-content:center;gap:30px;margin:0px auto;">
+        <div class="horizontal" style="justify-content:center;gap:30px;padding:calc(var(--padding))">
             <button id="left" onclick="if(changePage('left',!0))audio();" class='arrow'>
                     <img src="./doubletriangle.png" style="width:50px;height:50px;transform:scaleX(-1)">
             </button>
@@ -57,23 +65,27 @@
                     <img src="./doubletriangle.png" style="width:50px;height:50px;">
             </button>
         </div>
-        <br>
         <div id="pages" class="horizontal" style="justify-content:center;width:100%;">
-            <div id="levels" style="height:fit-content;max-height:600px;overflow-y:auto;"></div>
+            <div id="levels" style="height:fit-content;max-height:600px;overflow-y:auto;width:100%;"></div>
         </div>
         <h1 style="text-align:center;width:100%;">Submissions</h1>
         <div id="queue" style="height:600px;overflow-y:auto;"></div>
         <div class="center navbtn">
-            <button class="btn navbtn" style="width:80px;height:80px;position:absolute;top:30px;right:30px;font-size:40px;" onclick="document.querySelector('.center').style.display='none';audio();">X</button>
+            <button class="btn navbtn" style="width:80px;height:80px;position:absolute;top:30px;right:30px;font-size:40px;text-align:center;" onclick="document.querySelector('.center').style.display='none';audio();">X</button>
             <h1 style="text-align:center;color:white;text-shadow:3px 3px 2px black;">Settings</h1>
             <br>
             <div class="horizontal" style="justify-content:center;">
                 <div class="vertical">
-                    <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Theme Colors</p>
-                    <div class="horizontal" id="colors">
-                        <input type="color" id="bgColor1" style="height:100px;width:100px;border-radius:5px;padding:2px;" value="#a16d6d" onchange="changeTheme(0,this.value);audio();">
-                        <input type="color" id="bgColor2" style="height:100px;width:100px;border-radius:5px;padding:2px;" value="#239923" onchange="changeTheme(1,this.value);audio();">
-                        <input type="color" id="bgColor2" style="height:100px;width:100px;border-radius:5px;padding:2px;" value="#82c2de" onchange="changeTheme(2,this.value);audio();">
+                    <div class="horizontal" id="colors" style="align-items:center;gap:15px;">
+                        <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Theme Colors</p>
+                        <input type="color" id="bgColor1" style="appearance:none;border:calc(var(--padding)/3) solid rgb(123, 173, 238) ;height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#a16d6d" onchange="changeTheme(0,this.value);audio();">
+                        <input type="color" id="bgColor2" style="height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#239923" onchange="changeTheme(1,this.value);audio();">
+                        <input type="color" id="bgColor3" style="height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#82c2de" onchange="changeTheme(2,this.value);audio();">
+                    </div>
+                    <div class="horizontal" id="colors" style="align-items:center;gap:15px;">
+                        <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Padding:</p>
+                        <input type="range" id="padding" style="appearance:none;border:var(--padding) solid #0075ff;;width:300px;border-radius:100px;padding:calc(var(--padding)/6);box-shadow:2px 2px 2px black;" value="15" min="5" max="50" onchange="document.body.style.setProperty('--padding',this.value+'px');audio();paddingValue.innerText=this.value+'px';localStorage.setItem('padding',this.value);">
+                        <p class="aller" id="paddingValue" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;"> 15px</p>
                     </div>
                 </div>
             </div>
@@ -82,21 +94,27 @@
         <script src="./main.js"></script>
         <script>
             document.querySelector('.center').style.display='none';
-            document.body.style.backgroundImage = 'url(./bg.jpg)'
+            document.body.style.backgroundImage='linear-gradient(#ffffff33,#ffffff33),url("./bg.jpg")';
+            document.body.style.backgroundSize='cover'
+            document.body.style.backgroundPosition='center'
+            document.body.style.backgroundRepeat='no-repeat'
             let sela=new Audio('./button.mp3')
+            let menuTheme=new Audio('./gdmenutheme.mp3')
             let timeLoaded = Date.now()
             let colors = document.getElementById('colors')
-            let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de']}
+            let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de'],padding:JSON.parse(localStorage.getItem("padding"))||15}
             let filter=[]
             let fullFilter=[]
-            let maxPage=0
-            let minPage=0
+            let [maxPage,minPage]=[0,0]
+            document.body.style.setProperty('--padding',settings.padding+'px')
             let div=document.getElementById('levels');
-            (['queue','levelTotal2','timeRefresh','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
-            Array.from(colors.children).forEach((v,i)=>v.value=settings.theme[i])
-            updateTimer=(time)=>{
+            (['mtBUTTON','paddingValue','queue','levelTotal2','timeRefresh','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
+            Array.from(colors.children).forEach((v,i)=>{
+                v.value=settings.theme[i-1];
+            })
+            updateTimer=time=>{
                 let refreshTimer = `${String(Math.floor(time/60)).padStart(2,'0')}m ${String(time%60).padStart(2,'0')}s`
-                if(time){
+                if(time>=1){
                     timeRefresh.innerText = refreshTimer
                 }else{
                     location.reload()
@@ -118,6 +136,7 @@
                 k.style.margin='0px'
                 k.style.width='20%'
                 k.innerHTML = j
+                k.style.fontSize = '33px'
                 queue.appendChild(k)
             }
             standardize=a=>Array.isArray(a)?a[0]:a
@@ -149,7 +168,6 @@
                     document.getElementById('scoreTotal').style.background="none"
                 }
                 nav.style.backgroundColor='#'+settings.theme[2].match(/\w\w/g).map(x=>Math.floor(parseInt(x,16)/1.2).toString(16).padStart(2,'0')).join('')
-                timeRefresh.parentNode.parentNode.style.background = `none`
                 localStorage.setItem('theme',JSON.stringify(settings.theme))
             }
             display=()=>{
@@ -165,7 +183,7 @@
                 if(settings.sort=='e'){
                     filter=filter.toReversed()
                 }
-                perPage=15
+                perPage=16
                 maxPage=Math.ceil(filter.length/perPage)
                 minPage=Math.min(maxPage,settings.page)
                 pageTotal.innerHTML=`${maxPage}`
@@ -178,22 +196,30 @@
                     let b=document.createElement("button")
                     let img=document.createElement("img")
                     let v=document.createElement("div")
+                    
                     img.src=`./difficulty-faces/${findLevel(standardize(i.level))||'NA'}.png`
                     img.className="face"
-                    img.style="width:50px;height:50px;filter:drop-shadow(1px 1px 2px black);"
-                    v.className="vertical"
-                    v.style="text-align:left;width:max-content;display:inline-block"
+                    img.style="width:50px;"
+
                     let n=standardize(i.level)
+
+                    v.className="vertical"
+                    v.style="text-align:center;width:max-content;display:inline-block"
                     v.style.color="rgb(200,250,250)"
-                    v.innerHTML= `#${combinedLevels.indexOf(i)+1}\n` +
-                        (Array.isArray(i.level)?
-                        `<a style='color:white;font-size:80%;' class='wrap-around' href="https://gdbrowser.com/${Number(i.level[1])}">${n}</a>`
-                        :`<span style="color:white;font-size:80%;" class='wrap-around'>${n}</span>`)
+                    v.innerHTML=
+                        (Array.isArray(i.level)?`<a style='color:white;font-size:80%;' href="https://gdbrowser.com/${Number(i.level[1])}">${n}</a>`
+                        :`<span style="color:white;font-size:80%;">${n}</span>`)
+                    
                     b.id=standardize(i.level)
                     b.classList="btn level wrap-around horizontal"
+                    b.style="justify-content:center;align-items:center;"
                     b.addEventListener("click",()=>{change(b.id);audio();updateColours();})
-                    b.appendChild(img)
+                    v.appendChild(document.createElement("br"))
+                    let na=document.createElement("div");na.className="horizontal";na.innerHTML=`#${combinedLevels.indexOf(i)+1}\n`;na.appendChild(img)
+                    v.appendChild(na)
                     b.appendChild(v)
+                    b.appendChild(document.createElement("br"))
+
                     div.appendChild(b)
                 }
             }

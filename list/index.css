@@ -1,8 +1,6 @@
 .arrow{
     background:none;border:none;cursor:pointer;width:fit-content;height:fit-content;margin:0px;
 }
-#levels button:nth-child(3n){transform:rotate(1deg)}
-#levels button:nth-child(2n-1){transform:rotate(-1deg)}
 .face{
     width:30px;
     align-self:bottom;
@@ -10,23 +8,32 @@
     padding-right:10px;
 }
 .wrap-around{
-    width: 32%;
+    width:24%;
     min-width:10vw;
     text-overflow:ellipsis;
     overflow:hidden;
+}
+.btn:hover{
+    transform:scale(1.05);
+    filter:brightness(1.2);
 }
 #scoreTotal,#levelTotalFull{font-size:50px;font-family:"Pusab";margin:0px;}
 #score{font-family:"Pusab";color:white;}
 .navbtn{font-size:4em;background-color:#82c2de;}
 .btn{border:2px solid white;font-size:35px;text-shadow:1px 1px 2px black;font-family:"Pusab";
-color:white;padding:10px;border-radius:8px;box-shadow:3px 3px 4px rgb(109, 109, 109);cursor:pointer;
+color:white;padding:calc(var(--padding)/1.5);border-radius:8px;box-shadow:3px 3px 4px rgb(109, 109, 109);cursor:pointer;
 transition:all 0.2s ease-out;align-items:center;}
 .aller{font-family:'Aller';}
 #levels button{background-color:#a16d6d;}
 #levels, #queue{display:flex;flex-wrap:wrap;gap:6px 6px !important;margin:0px auto;justify-content:center;}
-#levels{width:fit-content;max-width:75vw;padding:5px;}
-.center{position:fixed;top:50%;left:50%;padding:30px;padding-top:100px;transform:translate(-50%,-50%);width:fit-content;height:fit-content;font-size:30px;font-family:'Pusab';border-radius:20px;z-index:2000;box-sizing:border-box;}
-#nav{box-shadow:4px 4px 4px black;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding-left:30px;background-color:#964a86;border-radius:20px;padding:30px;margin:40px;}
+#levels{max-width:90vw;padding:calc(var(--padding)/3);}
+.center{
+    position:fixed;top:50%;left:50%;
+    padding:calc(var(--padding)*2);padding-top:100px;
+    transform:translate(-50%,-50%);width:fit-content;height:fit-content;
+    font-size:30px;font-family:'Pusab';border-radius:20px;z-index:2000;box-sizing:border-box;
+}
+#nav{box-shadow:4px 4px 4px black;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding-left:30px;background-color:#964a86;border-radius:20px;padding:calc(var(--padding)*2);margin:40px;}
 .horizontal{display:flex;flex-direction:row;gap:10px;}
 .vertical{display:flex;flex-direction:column;gap:10px;}
 body{
