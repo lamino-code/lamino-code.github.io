@@ -44,10 +44,29 @@ input{
 }
 input[type="color"] {
   -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
-  padding:0;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
 input[type="color"]::-webkit-color-swatch {
   border: none;
-  border-radius:15px;
+  border-radius: 15px;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 15px;
+}
+
+input[type="color"]::-moz-focus-inner {
+  border: 0;
+  padding: 0;
 }
