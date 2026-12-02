@@ -13,11 +13,7 @@
         </style>
     </head>
     <body>
-        <h1 id="levelTotalFull">
-            <p style='font-size:0.8em'>All Rated Levels List (Since October 16th)</p>
-            <span id="levelTotal2">0</span>/<span id='levelTotal'>0</span> completed
-        </h1>
-        <p>AN ACTUAL WEBSITE MADE WITHOUT AI??? NO WAY!!!!</p>
+        <h1>All Rated Levels List (Since October 16th)</h1>
         <div id="nav" style="margin-bottom:0px;">
             <div class="horizontal btn search" style="border-radius:10px;padding:calc(var(--padding)/2);align-items:center;background:#82c2de">
                 <img src="https://www.freeiconspng.com/uploads/search-icon-png-18.png" style="height:55px;width:55px;filter:drop-shadow(1px 1px 2px black);">
@@ -37,27 +33,24 @@
             <a id="downloader" download="AllRatedLevels.txt" style='text-decoration:none;align-content:center;' class="btn navbtn">
                 <img src="./download.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </a>
-            <button class='btn' onclick="menuTheme.loop = true;menuTheme.play();console.log(`%chehe`,'color: red;font-size:50px;');console.log(`the music will always loop won't it.`)" id="mtBUTTON">
+            <button class="btn" id="mtBUTTON" onclick="if(menuTheme._loaded){menuTheme.loop=true;menuTheme.play();menuTheme.volume=0.5;}else{const r=indexedDB.open('MusicDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('s'))r.result.createObjectStore('s');};r.onsuccess=()=>{const q=r.result.transaction('s').objectStore('s').get('music');q.onsuccess=()=>{if(q.result){const fr=new FileReader();fr.onload=()=>{menuTheme.src=fr.result;menuTheme._loaded=1;menuTheme.loop=true;menuTheme.play();};fr.readAsDataURL(q.result);}else{menuTheme._loaded=1;menuTheme.loop=true;menuTheme.play();}};};}">
                 <img src="./music.png" style="width:50px;filter:drop-shadow(1px 1px 2px black)">
             </button>
             <p id="scoreTotal" style="font-size:50px;text-align:center;background:none;height:fit-content;padding:var(--padding);"><span id="score">0</span> points</p>
-            <div class="btn" style="padding:var(--padding);margin:0;align-items:center;">
-                <a href="./info.html#this" style="color:white;">Refreshes in</a>
-                <span id='timeRefresh' style="background-color:black;border-radius:10px;padding:var(--padding);">template- 2 minutes, 40 seconds.</span>
-            </div>
         </div>
-        <div class="horizontal" style="justify-content:center;gap:30px;padding:calc(var(--padding))">
+        <div class="horizontal" style="justify-content:center;gap:30px;padding:calc(var(--padding));align-items:center;">
             <button id="left" onclick="if(changePage('left',!0))audio();" class='arrow'>
                     <img src="./doubletriangle.png" style="width:50px;height:50px;transform:scaleX(-1)">
             </button>
             <button id="left" onclick="if(changePage('left'))audio();" class='arrow'>
                     <img src="./triangle.png" style="width:50px;height:50px;transform:scaleX(-1)">
             </button>
-            <div>
-                <p style="font-size:30px;margin:0;">Page 
-                    <input style="cursor:pointer;height:60px;border-radius:10px;font-size:30px;font-family:'Pusab';width:70px;text-align:center" id='pageNo' type="number" value="1" maxlength="2" onchange="settings.page=this.value;display();updateColours();">
-                     of <span id="pageTotal">1</span></p>
-            </div>
+            <h2 style="margin:0;">Page 
+                <input style="text-align:center;width:70px;height:50px;border-radius:15px;padding:calc(var(--padding)/6);font-family:'Pusab';font-size:30px;" id='pageNo' type="number" value="1" onchange="settings.page=this.value;display();updateColours();">
+                of <span id="pageTotal">1</span>
+            </h2>
+            <h1> | </h1> 
+            <h2><span id="levelTotal2">0</span>/<span id='levelTotal'>0</span> completed</h2>
             <button id="right" onclick="if(changePage('right'))audio();" class='arrow'>
                     <img src="./triangle.png" style="width:50px;height:50px;">
             </button>
@@ -76,16 +69,33 @@
             <br>
             <div class="horizontal" style="justify-content:center;">
                 <div class="vertical">
-                    <div class="horizontal" id="colors" style="align-items:center;gap:15px;">
+                    <div class="horizontal" id="colors" style="align-items:center;gap:var(--padding);">
                         <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Theme Colors</p>
-                        <input type="color" id="bgColor1" style="appearance:none;border:calc(var(--padding)/3) solid rgb(123, 173, 238) ;height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#a16d6d" onchange="changeTheme(0,this.value);audio();">
-                        <input type="color" id="bgColor2" style="height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#239923" onchange="changeTheme(1,this.value);audio();">
-                        <input type="color" id="bgColor3" style="height:100px;width:100px;border-radius:5px;padding:calc(var(--padding)/6);" value="#82c2de" onchange="changeTheme(2,this.value);audio();">
+                        <input type="color" id="bgColor1" style="appearance:none;height:100px;width:100px;border-radius:20px;padding:calc(var(--padding)/6);" value="#a16d6d" onchange="changeTheme(0,this.value);audio();">
+                        <input type="color" id="bgColor2" style="height:100px;width:100px;border-radius:20px;padding:calc(var(--padding)/6);" value="#239923" onchange="changeTheme(1,this.value);audio();">
+                        <input type="color" id="bgColor3" style="height:100px;width:100px;border-radius:20px;padding:calc(var(--padding)/6);" value="#82c2de" onchange="changeTheme(2,this.value);audio();">
                     </div>
-                    <div class="horizontal" id="colors" style="align-items:center;gap:15px;">
+                    <div class="horizontal" id="colors" style="align-items:center;gap:var(--padding);">
                         <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Padding:</p>
                         <input type="range" id="padding" style="appearance:none;border:var(--padding) solid #0075ff;;width:300px;border-radius:100px;padding:calc(var(--padding)/6);box-shadow:2px 2px 2px black;" value="15" min="5" max="50" onchange="document.body.style.setProperty('--padding',this.value+'px');audio();paddingValue.innerText=this.value+'px';localStorage.setItem('padding',this.value);">
                         <p class="aller" id="paddingValue" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;"> 15px</p>
+                    </div>
+                    <div class="horizontal" id="colors" style="align-items:center;gap:var(--padding);">
+                        <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Sounds:</p>
+                        <label class="btn">
+                            SFX
+                            <input type="file" accept="audio/*" style="display:none;" onchange="
+                                if(this.files[0]){
+                                const r=new FileReader();
+                                r.onload=()=>{sela.src=r.result;sela.load();localStorage.setItem('sfx',JSON.stringify(r.result));audio();}
+                                r.readAsDataURL(this.files[0]);
+                                }
+                            ">
+                        </label>
+                        <label class="btn">
+                            MUSIC
+                            <input type="file" accept="audio/*" style="display:none;" onchange="if(this.files[0]){const f=this.files[0],r=indexedDB.open('MusicDB',1),fr=new FileReader();r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('s'))r.result.createObjectStore('s');};r.onsuccess=()=>r.result.transaction('s','readwrite').objectStore('s').put(f,'music');fr.onload=()=>{menuTheme.src=fr.result;menuTheme._loaded=1;menuTheme.loop=true;menuTheme.play();};fr.readAsDataURL(f);this.value='';}">
+                        </label>
                     </div>
                 </div>
             </div>
@@ -102,27 +112,22 @@
             let menuTheme=new Audio('./gdmenutheme.mp3')
             let timeLoaded = Date.now()
             let colors = document.getElementById('colors')
-            let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de'],padding:JSON.parse(localStorage.getItem("padding"))||15}
+            let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de'],padding:JSON.parse(localStorage.getItem("padding"))||15,music:JSON.parse(localStorage.getItem("music"))||null,sfx:JSON.parse(localStorage.getItem("sfx"))||null}
             let filter=[]
             let fullFilter=[]
+            if(settings.sfx){sela.src=settings.sfx}
+            if(settings.music){menuTheme.src=settings.music}
             let [maxPage,minPage]=[0,0]
             document.body.style.setProperty('--padding',settings.padding+'px')
             let div=document.getElementById('levels');
-            (['mtBUTTON','paddingValue','queue','levelTotal2','timeRefresh','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
+            (['mtBUTTON','paddingValue','queue','levelTotal2','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
             Array.from(colors.children).forEach((v,i)=>{
                 v.value=settings.theme[i-1];
             })
-            updateTimer=time=>{
-                let refreshTimer = `${String(Math.floor(time/60)).padStart(2,'0')}m ${String(time%60).padStart(2,'0')}s`
-                if(time>=1){
-                    timeRefresh.innerText = refreshTimer
-                }else{
-                    location.reload()
-                }
-            }
+            updateTimer=time=>{if(time<1)location.reload()}
             updateTimer(299)
             setInterval(()=>{
-                let untilRefresh = Math.floor(300-(Date.now()-timeLoaded)/1000);
+                let untilRefresh=Math.floor(300-(Date.now()-timeLoaded)/1000);
                 updateTimer(untilRefresh)
             },1000)
             const submissions=[
@@ -151,9 +156,9 @@
             process=()=>{
                 let points=0
                 for(let i in standardLevels){
-                    points+=comp[standardLevels[i]]?(i==0?500:(i<5?150:(i<10?100:(i<30?75:(i<60?40:(i<100?10:(i<150?5:0.2))))))):0
+                    points+=comp[standardLevels[i]]?(100*0.5**((i-1)/9)):0
                 }
-                points=Number(points.toFixed(5))
+                points=Number(points.toFixed(2))
                 score.innerHTML=`${points}`
                 return points
             }
