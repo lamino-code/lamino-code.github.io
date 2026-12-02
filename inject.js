@@ -28,7 +28,7 @@ s.textContent=`
         display: flex;
         z-index:999;
         margin: 0 auto;
-        border-radius: 20px;
+        border-radius: 10px;
         gap:15px;
         top:20px;
         position:sticky;
