@@ -47,7 +47,7 @@ s.textContent=`
         gap: 10px;
     }
     body{
-        background:linear-gradient:(75deg, rgb(66, 52, 52), rgb(148, 227, 238));
+        background:linear-gradient(20deg, rgb(132, 179, 226) 50%, rgb(0, 247, 255) 100%);
     }
 `;
 st=document.createElement("link")
@@ -58,7 +58,7 @@ document.head.appendChild(s);
 document.body.insertAdjacentHTML("afterbegin",`
     <div class="row">
         <a class="b" href="/index.html">Home</a>
-        <a class="b" href="/lipsync.html">Lip-Sync Editor</a>
+        <a class="b" href="/lipsync/index.html">Lip-Sync Editor</a>
         <a class="b" href="/featured.html">Featured Projects</a>
         <a class="b" href="/list/index.html">GD List</a>
         <a class="b" href="/list/addlevels.html">GD List Submissions</a>

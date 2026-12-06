@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+<link rel='icon' href='/i.png'>
+    <style>
+         .d{
+          padding:1.5vw;
+          border-radius:20px;
+          width:70vw;
+          background:linear-gradient(50deg,black 0%,gray 100%);
+          box-shadow:5px 10px lightgray;
+          font-family:"Nunito",system-ui;
+          text-align:center;
+          font-size:2.5vw;
+          font-weight:700;
+        }
+        .mouth{border-radius:20px;border:none;width:90px;height:90px;padding:15px;box-shadow:3px 3px 3px black;}
+        html{background:rgb(132,179,226);font-family:'Nunito',system-ui;}
+        #animation,#mouths{box-shadow:5px 5px 5px rgb(63,63,63);}
+        #animation{
+            border-radius:20px;
+            background:white;
+            height:fit-content;
+            padding:40px;
+        }
+        .horizontal{display:flex;flex-direction:row;gap:20px;justify-content:center;align-items:center;}
+        .vertical{display:flex;flex-direction:column;gap:20px;justify-content:center;align-items:center;}
+        .cushion{padding:20px;}
+        .btn{border-radius:20px;box-shadow:3px 3px 3px black;background:lightgray;cursor:pointer;flex-shrink:0}
+        #animation a{box-sizing:border-box;}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="description" content="Just make SOMETHING out of this">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lip-Sync Editor</title>
+</head>
+<body>
+    <script src="/inject.js"></script>
+    <img src="./test.png" id="image" style="width:70vw;position:fixed;transition:all 1s ease-in-out;bottom:5vh;left:15vw;">
+    <div class="content">
+        <p style='color:white;' class='d'>Lip-Sync Editor</p>
+        <div id="animation" class="vertical" style="background:linear-gradient(150deg,lightgray 50%,rgb(127, 186, 226) 50%);transition:all 1s ease-in-out;transform:scale(0)">
+            <div class="horizontal">
+                <div class="vertical">
+                    <div class="horizontal">
+                        <button id="yay" onclick="download()" class="cushion btn" style="width:150px;height:150px;background:url(./download.svg);background-size:contain;border:none;"></button>
+                        <a id="upload" onclick="openFiles()" class="cushion btn" style="width:150px;height:150px;background:url(./upload.svg);background-size:contain;"></a>
+                        <button id="run" class="cushion btn" onclick="run()" style="width:150px;height:150px;background:url(./run.svg);background-size:contain;border:none;"></button>
+                        <button id="audio" onclick="openAudio()" class="cushion btn" style="width:150px;height:150px;background:url(./audio.svg);background-size:contain;border:none;"></button>
+                    </div>
+                    <img id="preview" src="10.svg" class="btn cushion" style="width:500px;height:200px;box-shadow:3px 3px 3px black;border-radius:20px;">
+                </div>
+                <div class="vertical cushion" style="background:linear-gradient(50deg,black 0%,gray 100%);border-radius:20px;padding:20px;height:375px;">
+                    <div class="horizontal">
+                        <select style="font-size:50px;font-family:'Nunito';border-radius:30px;padding:20px;background:#eeeeee;" id="filter" onchange="displayMouths(...this.value.split(' '))">
+                            <option value="happy">Happy</option>
+                            <option value="sad">Sad</option>
+                            <option value="neutral">Neutral</option>
+                        </select>
+                        <select style="font-size:50px;font-family:'Nunito';border-radius:30px;padding:20px;background:#eeeeee;" id="playback" onchange="playback=Number(this.value)">
+                            <option value="1">1x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="0.5">0.5x</option>
+                            <option value="0.25">0.25x</option>
+                        </select>
+                    </div>
+                    <div id="mouths" class="cushion horizontal" style="display:grid;grid-template-columns:repeat(5,1fr);border-radius:10px;padding:20px;background:gray;">
+                    </div>
+                </div>
+            </div>
+            <div id="buttons" class='horizontal cushion btn' style="width:90vw;gap:10px;overflow-x:auto;background:white">
+            </div>
+        </div>
+    </div>
+    <script>
+        let code = ""
+        playback=1
+        image = document.getElementById("image");
+        animation=document.getElementById("animation");
+        an=document.getElementById("mouths");
+        animation.style.opacity="0%"
+        image.style.opacity="100%"
+        setTimeout(()=>{animation.style.opacity="100%";animation.style.transform="scale(1)";image.style.opacity="0%";},100)
+        let interval;let codeNum;
+        const alphabet=" ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const mouthList={"happy":[4,7,9,13,19,20,22,23,24,25],"sad":[1,5,6,12,14,15,16,17,18],"neutral":[26,2,3,8,10,11,21]};
+        let mouths=Array.from({length:26},(v,i)=>i+1)
+        let blobUrl=null;
+        let audio=null;
+        download=async()=>{
+            try{
+                code=[...buttons.children].map(i=>i.children[0].src.match(/(\d+)\.svg$/)[1]).map(i=>alphabet[i]).join('');
+                const handle=await window.showSaveFilePicker({
+                    suggestedName:'lipsync.lse',
+                    excludeAcceptAllOption:true,
+                    types:[{
+                        description:"LSE Files",
+                        accept:{'text/plain':['.lse']}
+                    }]
+                });
+                const writable=await handle.createWritable();
+                await writable.write(code);
+                await writable.close();
+            }catch(e){console.log(e)}
+        }
+        run=()=>{
+            clearInterval(interval)
+            codeNum=0;
+            code=[...buttons.children].map(i=>i.children[0].src.match(/(\d+)\.svg$/)[1]).map(i=>alphabet[i]).join('');
+            if(!audio&&blobUrl){audio=new Audio(blobUrl)}
+            if(blobUrl){audio.currentTime=0;audio.playbackRate=playback;audio.play()}else{alert("Select an audio file to start.");return}
+            interval=setInterval(()=>{
+                    if(codeNum<code.length){
+                        preview.src=`./${alphabet.indexOf(code[codeNum])}.svg`;
+                        codeNum++
+                    }else{
+                        clearInterval(interval)
+                    }
+                },66/playback)
+        }
+        openAudio=async()=>{
+            try{
+                const [handle]=await window.showOpenFilePicker({
+                    types:[{
+                        description:"Audio Files",
+                        excludeAcceptAllOption:true,
+                        accept:{'audio/*':['.mp3','.wav','.ogg']}
+                    }]
+                });
+                const audio=await handle.getFile();
+                if(blobUrl)URL.revokeObjectURL(blobUrl);
+                blobUrl=URL.createObjectURL(audio);
+            }catch(e){console.log(e)}
+        }
+        openFiles=async()=>{
+            try{
+                const [handle]=await window.showOpenFilePicker({
+                    excludeAcceptAllOption:true,
+                    types:[{
+                        description:"LSE Files",
+                        accept:{'text/plain':['.lse']}
+                    }]
+                })
+                buttons.innerHTML=""
+                text=((await(await handle.getFile()).text()).match(/[A-Z-]/g)||[]).join('').replaceAll('-','E');
+                for(let i=0;i<text.length;i++){
+                    addId(text[i]);
+                }
+            }catch(e){console.log(e)}
+        }
+
+        displayMouths=(f,d)=>{
+            an.innerHTML="";
+            filter=mouthList[f]
+            for(let i=0;i<filter.length;i++){
+                let button=document.createElement('button');
+                button.classList='mouth';
+                button.draggable=true;
+                let image=document.createElement('img');
+                image.draggable=false;
+                image.style.filter="drop-shadow(3px 3px 2px black)";
+                image.src=`./${filter[i]}.svg`;
+                image.style.width="100%";
+                button.appendChild(image);
+                an.appendChild(button);
+            }
+        }
+        dragging=()=>{
+            let dr=null,copy=false;
+            [an,buttons].forEach(c=>{
+                c.ondragstart=e=>{
+                    let b=e.target.closest('button[draggable="true"]');
+                    if(!b)return;
+                    copy=c===an;
+                    dr=copy?b.cloneNode(true):b;
+                    if(copy){
+                        dr.style="border:none;background:none;";
+                        dr.classList='';
+                        dr.firstChild.classList='btn mouth';
+                        dr.firstChild.style.width='';
+                    }
+                    dr.classList.add('dragging');
+                }
+                c.ondragover=e=>{
+                    e.preventDefault();
+                    if(c===an||!dr)return;
+                    let t=e.target.closest('button[draggable="true"]');
+                    if(t&&t!==dr){
+                        let rect=t.getBoundingClientRect();
+                        if(e.clientX<rect.right-50){
+                            c.insertBefore(dr,t);
+                        }else{
+                            c.insertBefore(dr,t.nextSibling);
+                        }
+                    }else if(!t){
+                        c.appendChild(dr);
+                    }
+                }
+                c.ondragend=()=>{
+                    dr?.classList.remove('dragging');
+                    dr=null;
+                }
+            })
+            an.onclick=e=>{
+                let b=e.target.closest('button[draggable="true"]');
+                if(!b)return;
+                dr=b.cloneNode(true);
+                dr.style="border:none;background:none;";
+                dr.classList='';
+                dr.firstChild.classList='btn mouth';
+                dr.firstChild.style.width='';
+                buttons.appendChild(dr);
+            }
+            addId=a=>{
+                if(!alphabet.includes(a)||a===" ")return;
+                let dr=document.createElement('button')
+                dr.style="border:none;background:none;";
+                dr.draggable=true;
+                let extra=document.createElement('img');
+                extra.src=`./${alphabet.indexOf(a)}.svg`;
+                extra.classList='btn mouth';
+                dr.appendChild(extra);
+                buttons.appendChild(dr);
+            }
+        }
+        buttons.onmouseover=e=>{
+            let b=e.target.closest('button[draggable="true"]');
+            if(b){
+                preview.src=b.querySelector('img').src;
+            }
+        }
+        buttons.onclick=e=>{
+            let b=e.target.closest('button[draggable="true"]');
+            if(b){
+                b.remove();
+            }
+        }
+        displayMouths('happy')
+        dragging()
+    </script>
+</body>
+</html>
