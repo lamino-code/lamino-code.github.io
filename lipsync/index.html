@@ -46,10 +46,10 @@
             <div class="horizontal">
                 <div class="vertical">
                     <div class="horizontal">
-                        <button id="yay" onclick="download()" class="cushion btn" style="width:150px;height:150px;background:url(./download.svg);background-size:contain;border:none;"></button>
-                        <a id="upload" onclick="openFiles()" class="cushion btn" style="width:150px;height:150px;background:url(./upload.svg);background-size:contain;"></a>
-                        <button id="run" class="cushion btn" onclick="run()" style="width:150px;height:150px;background:url(./run.svg);background-size:contain;border:none;"></button>
-                        <button id="audio" onclick="openAudio()" class="cushion btn" style="width:150px;height:150px;background:url(./audio.svg);background-size:contain;border:none;"></button>
+                        <button id="yay" onclick="sf();download()" class="cushion btn" style="width:150px;height:150px;background:url(./download.svg);background-size:contain;border:none;"></button>
+                        <a id="upload" onclick="sf();openFiles()" class="cushion btn" style="width:150px;height:150px;background:url(./upload.svg);background-size:contain;"></a>
+                        <button id="run" class="cushion btn" onclick="sf();run()" style="width:150px;height:150px;background:url(./run.svg);background-size:contain;border:none;"></button>
+                        <button id="audio" onclick="sf();openAudio()" class="cushion btn" style="width:150px;height:150px;background:url(./audio.svg);background-size:contain;border:none;"></button>
                     </div>
                     <img id="preview" src="10.svg" class="btn cushion" style="width:500px;height:200px;box-shadow:3px 3px 3px black;border-radius:20px;">
                 </div>
@@ -78,6 +78,7 @@
     <script>
         let code = ""
         playback=1
+        sfx=new Audio('ui.mp3')
         image = document.getElementById("image");
         animation=document.getElementById("animation");
         an=document.getElementById("mouths");
@@ -168,6 +169,7 @@
                 an.appendChild(button);
             }
         }
+        sf=()=>{sfx.play();sfx.currentTime=0}
         dragging=()=>{
             let dr=null,copy=false;
             [an,buttons].forEach(c=>{
@@ -233,6 +235,7 @@
             }
         }
         buttons.onclick=e=>{
+            sf()
             let b=e.target.closest('button[draggable="true"]');
             if(b){
                 b.remove();
