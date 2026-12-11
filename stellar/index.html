@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+<link rel='icon' href='/i.png'>
+    <style>
+        html{background:rgb(132, 179, 226);}
+        .d{
+          padding:30px;
+          border-radius:20px;
+          width:40vw;
+          background:linear-gradient(50deg, black 0%, gray 100%);
+          box-shadow:5px 10px lightgray;
+          font-family:"Nunito",system-ui;
+          text-align:center;
+          font-size:3vw;
+          font-weight:700;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarChat</title>
+</head>
+<body>
+    <script src="/inject.js"></script>
+    <div class="content">
+    <p style='color:white' class='d'><a style="color:white;" href="https://turbowarp.org/1288160134?hqpen">StellarChat</a></p>
+    <input type="text" id="prompt" style="width:1200px;height:70px;border-radius:25px;padding:20px;font-family:'Nunito';font-size:50px;" placeholder="Ask a question" oninput="answer(this.value)">
+    <p id="output" style="text-align:center;font-size:70px;font-family:'Nunito';width:90vw;"></p>
+    <script src="./responses.js"></script>
+    <script>
+        let brain;
+        output=document.getElementById("output")
+        const auto=(str,arr)=>{
+            const tok=s=>s.toLowerCase().match(/\w+/g)||[];
+            const d=(x,y)=>{
+                let r=[...Array(y.length+1).keys()];
+                for(let i=0;i<x.length;){
+                    let n=[++i];
+                    for(let j=0;j<y.length;)n.push(Math.min(n[j]+1,r[++j]+1,r[j-1]+(x[i-1]!=y[j-1])));
+                    r=n;
+                }
+                return r[y.length];
+            };
+            const a=tok(str);
+            let w=arr[0],s=d(a,tok(w));
+            for(let i=1;i<arr.length;i++){
+                const c=d(a,tok(arr[i]));
+                if(c<s)w=arr[i],s=c;
+            }
+            return[w,s];
+        };
+        const answer=p=>{
+            const[question,score]=auto(p.trim(),Object.keys(responses));
+            if(score<3){
+                let response=responses[question];
+                for(let i=0;i<50;i++){
+                    try{
+                        const last=response.trim().split(/\s+/).slice(-corpusV);
+                        const next=predict(last)?.[corpusV-1];
+                        if(!next)break;
+                        response=`${response} ${next}`;
+                    }catch{break;}
+                }
+                output.innerText=response;
+            }else{
+                output.innerText=`A valid response has not been located`;
+            }
+        };
+        corpusV=3;
+        (async ()=>{
+            let c=await fetch("./corpus.txt")
+            c = await c.text();
+            brain=c.trim().replaceAll("\n"," ").split(" ").map(i=>String(i)).map((v,index)=>[v,index]);
+            words=brain.map(i=>i[0])
+            brain=brain.map(i=>[words.slice([i[1]]-corpusV,[i[1]]),i[1]])
+            output.value=JSON.stringify(brain);
+            predict=co=>{
+                let next=brain.filter(v=>(JSON.stringify(v[0])==JSON.stringify(co)))
+                next=next[Math.floor(Math.random()*next.length)]
+                return brain[next[1]+1][0]
+            }
+        })()
+    </script>
+    </div>
+</body>
+</html>

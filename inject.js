@@ -1,50 +1,37 @@
 const s=document.createElement("style");
 s.textContent=`
     body{min-height:120vh;margin:0;}
-    .b:active{
-        transform: scale(0.8);
-    }
-    .b:hover{
-        transform: scale(1.1);
-    }
     .b{
         user-select: none;
         background: orange;
-        filter: drop-shadow(2px 2px 2px black);
+        filter: drop-shadow(2px 2px 4px rgb(40,40,0));
         text-align: center;
         align-content: center;
         text-decoration: none;
-        font-weight: 700;
         font-family: "Nunito", sans-serif, system-ui;
-        color: rgb(13, 25, 35);
+        color:black;
         font-size: 2vw;
         border-radius: 0.5em;
         transition: transform 0.5s ease;
-        border: 3px solid brown;
-        padding:13px;
-        height:50px;
+        padding: 20px;
     }
     .row{
         display: flex;
         z-index:999;
-        margin: 0 auto;
-        border-radius: 10px;
         gap:15px;
+        margin:5px;
         top:20px;
         position:sticky;
-        align-content: center;
-        justify-content: flex-start;
+        align-content:center;
     }
     .content{
         width:max-content;
         position:absolute;
-        align-content: center;
+        align-items:center;
+        flex-direction:column;
+        display:flex;
         left:50%;
         transform:translateX(-50%);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
     }
     body{
         background:linear-gradient(20deg, rgb(132, 179, 226) 50%, rgb(0, 247, 255) 100%);
@@ -58,10 +45,10 @@ document.head.appendChild(s);
 document.body.insertAdjacentHTML("afterbegin",`
     <div class="row">
         <a class="b" href="/index.html">Home</a>
-        <a class="b" href="/lipsync/index.html">Lip-Sync Editor</a>
-        <a class="b" href="/featured.html">Featured Projects</a>
+        <a class="b" href="/lipsync/index.html">Lip-Sync</a>
         <a class="b" href="/list/index.html">GD List</a>
         <a class="b" href="/list/addlevels.html">GD List Submissions</a>
         <a class="b" href="/video/index.html">Videos</a>
+        <a class="b" href="/stellar/index.html">StellarChat</a>
     </div>
 `);

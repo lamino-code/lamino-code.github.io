@@ -1,0 +1,20 @@
+responses={
+  "What is this model": "This model is called",
+  "Hello": "Hi, my name is",
+  "Hi": "Hi, my name is",
+  "Can you do math yet": "I don't have the",
+  "Are you made with AI generated content, or are you AI-generated": "I am currently not",
+  "Which version is this": "This model runs in",
+  "Which version does this run in": "This model runs in",
+  "This is so fun": "What exactly are you calling fun?",
+  "Would you like to say anything": "This all depends on what you",
+  "Would you want to say anything": "This all depends on what you",
+  "How are you": "I do not have feelings, as I am an LLM. Any past experiences with you or others have not been saved either.",
+  "How old are you": "I do not have an age,",
+  "Are you real": "I am not a real person, as I am",
+  "Who are you": "I am StellarChat, your",
+  "How is this so good": "I honestly don't know. I believe the code in this",
+  "Why are you here?": "You can leave if you want, but I",
+  "about cats": "The cat, sometimes called domestic cat and house cat, is a small carnivorous mammal. It is an obligate carnivore, requiring a predominantly meat-based diet. Its retractable claws are adapted to killing small prey species such as mice and rats.",
+}
+console.warn("Accidentally loaded StellarChat corpus. Initiating browser restart in three.")
